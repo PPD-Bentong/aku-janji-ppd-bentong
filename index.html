@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surat Aku Janji Kepatuhan Polisi Perlindungan Murid - PPD Bentong</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+
+    /* Gaya khusus untuk cetakan A4 rasmi berpetak mengikut SPI KPM Bil. 4 Tahun 2026 */
+    .a4-page {
+      width: 210mm;
+      height: 297mm;
+      padding: 12mm 14mm 12mm 14mm;
+      margin: 0 auto 24px auto;
+      background: #ffffff;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
+      font-family: 'Arial', 'Helvetica', sans-serif;
+      font-size: 9.8pt;
+      line-height: 1.38;
+      color: #000000;
+      position: relative;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    /* Pastikan nombor 1-11 pada Bahagian C sentiasa keluar */
+    .a4-page ol {
+      list-style-type: decimal !important;
+      padding-left: 22px !important;
+    }
+    .a4-page ol li {
+      display: list-item !important;
+    }
+
+    .spi-box {
+      width: 100%;
+      border: 1px solid #000;
+      border-collapse: collapse;
+    }
+
+    .spi-box td, .spi-box th {
+      border: 1px solid #000;
+      padding: 5px 8px;
+      vertical-align: top;
+    }
+
+    .spi-section-header {
+      font-weight: bold;
+      font-size: 10.5pt;
+      background-color: #f2f2f2;
+      padding: 4px 8px !important;
+    }
+
+    .solid-line {
+      border-bottom: 1px solid #000;
+      display: inline-block;
+      min-height: 1.1em;
+      vertical-align: bottom;
+      padding: 0 4px;
+      font-weight: 500;
+    }
+
+    .dotted-line {
+      border-bottom: 1px dotted #000;
+      display: inline-block;
+      min-height: 1.1em;
+      vertical-align: bottom;
+      padding: 0 4px;
+      font-weight: 500;
+    }
+
+    .checkbox-box {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border: 1px solid #000;
+      text-align: center;
+      line-height: 10px;
+      font-size: 9.5px;
+      font-weight: bold;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .page-number {
+      position: absolute;
+      bottom: 6mm;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 9.5pt;
+      color: #000;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+      body {
+        background: #ffffff !important;
+        margin: 0;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #print-area {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .a4-page {
+        width: 210mm;
+        height: 297mm;
+        margin: 0;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+        padding: 12mm 14mm 12mm 14mm;
+      }
+      .a4-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .spi-section-header {
+        background-color: #f2f2f2 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- ================= BAHAGIAN DASHBOARD (TIDAK DICETAK) ================= -->
+  <div id="dashboard-ui" class="no-print pb-16">
+    <!-- Header Rasmi PPD Bentong -->
+    <header class="bg-gradient-to-r from-blue-950 via-blue-900 to-indigo-900 text-white shadow-lg border-b-4 border-amber-400">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="bg-white p-2 rounded-xl shadow-md flex items-center justify-center min-w-[68px] min-h-[68px]">
+              <img src="logo-ppd-bentong.png" alt="Logo PPD Bentong" class="h-16 w-auto object-contain" />
+            </div>
+            <div>
+              <p class="text-amber-300 text-xs sm:text-sm font-semibold tracking-wider uppercase">Pejabat Pendidikan Daerah Bentong</p>
+              <h1 class="text-lg sm:text-2xl font-bold leading-tight">SURAT AKU JANJI KEPATUHAN POLISI PERLINDUNGAN MURID SEKOLAH</h1>
+              <p class="text-blue-200 text-xs sm:text-sm mt-0.5">Bawah Kementerian Pendidikan • Berdasarkan SPI KPM Bil. 4 Tahun 2026</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="saveDraftToBrowser()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-2 rounded-lg text-sm font-medium shadow transition flex items-center gap-1.5">
+              💾 Simpan Profil
+            </button>
+            <button onclick="sendToWhatsApp()" class="bg-green-600 hover:bg-green-500 text-white px-3.5 py-2 rounded-lg text-sm font-medium shadow transition flex items-center gap-1.5">
+              📲 Hantar WhatsApp
+            </button>
+            <button onclick="generateAndPreview()" class="bg-amber-400 hover:bg-amber-300 text-blue-950 px-4 py-2 rounded-lg text-sm font-bold shadow transition flex items-center gap-1.5">
+              🖨️ Pratonton & Cetak A4
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- LAJUR KIRI: Maklumat Pegawai (Bahagian A, B, D) -->
+      <div class="lg:col-span-5 space-y-6">
+        
+        <!-- Kad Bahagian A -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="bg-blue-900 text-white px-5 py-3 flex items-center justify-between">
+            <h2 class="font-bold text-sm uppercase tracking-wide">Bahagian A: Maklumat Diri</h2>
+            <span class="text-xs bg-blue-800 px-2 py-0.5 rounded text-amber-300">Wajib</span>
+          </div>
+          <div class="p-5 space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Nama Penuh</label>
+              <input type="text" id="inp-nama" placeholder="Contoh: AHMAD BIN ALI" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 text-sm uppercase" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">No. Kad Pengenalan / Pasport</label>
+                <input type="text" id="inp-ic" placeholder="Contoh: 850101-06-5555" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-600 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">No. Telefon / TB</label>
+                <input type="text" id="inp-tel" placeholder="Contoh: 012-3456789" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-600 text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">E-mel Rasmi / Peribadi</label>
+              <input type="email" id="inp-emel" placeholder="Contoh: ahmad@moe.gov.my" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-600 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 uppercase mb-2">Kategori</label>
+              <div class="space-y-2 text-sm">
+                <label class="flex items-start gap-2.5 p-2 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                  <input type="radio" name="kategori" value="pentadbir" onchange="toggleBahagianB()" class="mt-1 text-blue-600" />
+                  <span><strong>Pentadbir Sekolah</strong> (PGB / Pengarah KV / Timbalan Pengarah Akademik KV / Ketua Jaminan Kualiti KV / PK / Guru / Pensyarah)</span>
+                </label>
+                <label class="flex items-start gap-2.5 p-2 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                  <input type="radio" name="kategori" value="warga" onchange="toggleBahagianB()" class="mt-1 text-blue-600" />
+                  <span><strong>Warga Sekolah</strong></span>
+                </label>
+                <label class="flex items-start gap-2.5 p-2 rounded-lg border border-blue-200 bg-blue-50 cursor-pointer">
+                  <input type="radio" name="kategori" value="berkepentingan" checked onchange="toggleBahagianB()" class="mt-1 text-blue-600" />
+                  <div class="w-full">
+                    <span><strong>Pihak Berkepentingan</strong> (KPM / JPN / PPD)</span>
+                    <div class="mt-1.5 flex gap-3 text-xs">
+                      <label class="flex items-center gap-1"><input type="radio" name="sub-berkepentingan" value="KPM" /> KPM</label>
+                      <label class="flex items-center gap-1"><input type="radio" name="sub-berkepentingan" value="JPN" /> JPN</label>
+                      <label class="flex items-center gap-1"><input type="radio" name="sub-berkepentingan" value="PPD" checked /> PPD</label>
+                    </div>
+                  </div>
+                </label>
+                <label class="flex items-start gap-2.5 p-2 rounded-lg border border-slate-200 hover:bg-amber-50 cursor-pointer">
+                  <input type="radio" name="kategori" value="ibubapa" onchange="toggleBahagianB()" class="mt-1 text-blue-600" />
+                  <span><strong>Ibu bapa / Penjaga</strong></span>
+                </label>
+                <label class="flex items-start gap-2.5 p-2 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                  <input type="radio" name="kategori" value="luar" onchange="toggleBahagianB()" class="mt-1 text-blue-600" />
+                  <div class="w-full">
+                    <span><strong>Pihak Luar</strong> (sila nyatakan):</span>
+                    <input type="text" id="inp-luar" placeholder="Nyatakan agensi / jawatan" class="mt-1 w-full px-2.5 py-1 text-xs border border-slate-300 rounded" />
+                  </div>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Kad Bahagian B: Muncul apabila klik Ibu bapa / Penjaga sahaja -->
+        <section id="bahagian-b-card" class="hidden bg-white rounded-2xl shadow-sm border-2 border-amber-400 overflow-hidden">
+          <div class="bg-amber-500 text-blue-950 px-5 py-3 flex items-center justify-between">
+            <h2 class="font-bold text-sm uppercase tracking-wide">Bahagian B: Maklumat Anak</h2>
+            <span class="text-[11px] font-bold bg-white/80 px-2 py-0.5 rounded">Ibu bapa/Penjaga</span>
+          </div>
+          <div class="p-5 space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Bilangan anak yang bersekolah di sekolah ini</label>
+              <div class="flex items-center gap-2">
+                <input type="number" id="inp-bil-anak" min="0" max="10" placeholder="Contoh: 2" class="w-24 px-3 py-1.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500" />
+                <span class="text-sm text-slate-600">orang</span>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs border-collapse border border-slate-300">
+                <thead class="bg-slate-100">
+                  <tr>
+                    <th class="border border-slate-300 p-1.5 w-10 text-center">Bil.</th>
+                    <th class="border border-slate-300 p-1.5 text-left">Nama Anak</th>
+                    <th class="border border-slate-300 p-1.5 w-32 text-left">Tahun / Tingkatan</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="border border-slate-300 p-1.5 text-center font-medium">1.</td>
+                    <td class="border border-slate-300 p-1"><input type="text" id="anak-nama-1" class="w-full px-2 py-1 text-xs uppercase rounded focus:outline-none focus:ring-1 focus:ring-amber-500" placeholder="Nama anak 1" /></td>
+                    <td class="border border-slate-300 p-1"><input type="text" id="anak-tahun-1" class="w-full px-2 py-1 text-xs uppercase rounded focus:outline-none focus:ring-1 focus:ring-amber-500" placeholder="Cth: 5 Bestari" /></td>
+                  </tr>
+                  <tr>
+                    <td class="border border-slate-300 p-1.5 text-center font-medium">2.</td>
+                    <td class="border border-slate-300 p-1"><input type="text" id="anak-nama-2" class="w-full px-2 py-1 text-xs uppercase rounded focus:outline-none focus:ring-1 focus:ring-amber-500" placeholder="Nama anak 2" /></td>
+                    <td class="border border-slate-300 p-1"><input type="text" id="anak-tahun-2" class="w-full px-2 py-1 text-xs uppercase rounded focus:outline-none focus:ring-1 focus:ring-amber-500" placeholder="Cth: 2 Cekal" /></td>
+                  </tr>
+                  <tr>
+                    <td class="border border-slate-300 p-1.5 text-center font-medium">3.</td>
+                    <td class="border border-slate-300 p-1"><input type="text" id="anak-nama-3" class="w-full px-2 py-1 text-xs uppercase rounded focus:outline-none focus:ring-1 focus:ring-amber-500" placeholder="Nama anak 3" /></td>
+                    <td class="border border-slate-300 p-1"><input type="text" id="anak-tahun-3" class="w-full px-2 py-1 text-xs uppercase rounded focus:outline-none focus:ring-1 focus:ring-amber-500" /></td>
+                  </tr>
+                  <tr>
+                    <td class="border border-slate-300 p-1.5 text-center font-medium">4.</td>
+                    <td class="border border-slate-300 p-1"><input type="text" id="anak-nama-4" class="w-full px-2 py-1 text-xs uppercase rounded focus:outline-none focus:ring-1 focus:ring-amber-500" placeholder="Nama anak 4" /></td>
+                    <td class="border border-slate-300 p-1"><input type="text" id="anak-tahun-4" class="w-full px-2 py-1 text-xs uppercase rounded focus:outline-none focus:ring-1 focus:ring-amber-500" /></td>
+                  </tr>
+                  <tr>
+                    <td class="border border-slate-300 p-1.5 text-center font-medium">5.</td>
+                    <td class="border border-slate-300 p-1"><input type="text" id="anak-nama-5" class="w-full px-2 py-1 text-xs uppercase rounded focus:outline-none focus:ring-1 focus:ring-amber-500" placeholder="Nama anak 5" /></td>
+                    <td class="border border-slate-300 p-1"><input type="text" id="anak-tahun-5" class="w-full px-2 py-1 text-xs uppercase rounded focus:outline-none focus:ring-1 focus:ring-amber-500" /></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Kad Bahagian D: Tarikh & Tandatangan -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="bg-slate-800 text-white px-5 py-3">
+            <h2 class="font-bold text-sm uppercase tracking-wide">Bahagian D: Tarikh & Tandatangan</h2>
+          </div>
+          <div class="p-5 space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Tarikh Lawatan / Aku Janji</label>
+              <input type="date" id="inp-tarikh" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-600 text-sm" />
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="block text-xs font-semibold text-slate-700 uppercase">Tandatangan Digital (Pilihan)</label>
+                <button type="button" onclick="clearSignature()" class="text-xs text-red-600 hover:underline font-medium">Padam</button>
+              </div>
+              <canvas id="sig-canvas" width="420" height="120" class="w-full border-2 border-dashed border-slate-300 rounded-lg bg-slate-50 cursor-crosshair touch-none"></canvas>
+              <p class="text-[11px] text-slate-500 mt-1">Biarkan kosong jika anda mahu tandatangan menggunakan pen selepas dicetak.</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- LAJUR KANAN: Pemilihan Sekolah Daerah Bentong (Tanpa Had) -->
+      <div class="lg:col-span-7 space-y-6">
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+          <div class="bg-indigo-900 text-white px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-bold text-sm uppercase tracking-wide">Pilih Sekolah Lawatan (Daerah Bentong)</h2>
+              <p class="text-xs text-indigo-200">Tiada had bilangan sekolah. Setiap sekolah akan dijana sebagai 1 borang (2 muka surat A4).</p>
+            </div>
+            <span id="selected-count-badge" class="bg-amber-400 text-blue-950 font-bold text-xs px-3 py-1 rounded-full">0 Sekolah Dipilih</span>
+          </div>
+
+          <div class="p-5 space-y-4">
+            <!-- Bar Carian & Penapis -->
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="text" id="search-school" oninput="renderSchoolList()" placeholder="Cari nama atau kod sekolah (cth: CBA0004, Sulaiman, Karak)..." class="flex-1 px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500" />
+              <div class="flex gap-1.5">
+                <button type="button" onclick="selectAllVisible()" class="px-3 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 rounded-lg text-xs font-semibold border border-indigo-200">Pilih Semua</button>
+                <button type="button" onclick="clearAllSchools()" class="px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-lg text-xs font-semibold border border-rose-200">Kosongkan</button>
+              </div>
+            </div>
+
+            <!-- Penapis Kategori Sekolah -->
+            <div class="flex flex-wrap gap-1.5" id="filter-tabs">
+              <button onclick="setFilter('ALL')" data-filter="ALL" class="filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-indigo-900 text-white">Semua (57)</button>
+              <button onclick="setFilter('SK')" data-filter="SK" class="filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">SK / SISP</button>
+              <button onclick="setFilter('SJKC')" data-filter="SJKC" class="filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">SJK(C)</button>
+              <button onclick="setFilter('SJKT')" data-filter="SJKT" class="filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">SJK(T)</button>
+              <button onclick="setFilter('SMK')" data-filter="SMK" class="filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">SMK / KV / SMA</button>
+            </div>
+
+            <!-- Senarai Sekolah -->
+            <div id="school-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[380px] overflow-y-auto p-1 border border-slate-200 rounded-xl bg-slate-50"></div>
+
+            <!-- Pilihan Lain-lain (Tambah Sekolah / Institusi Luar Senarai) -->
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+              <h3 class="text-xs font-bold text-amber-900 uppercase tracking-wide mb-2">➕ Pilihan "Lain-lain" (Tambah Sekolah / Institusi Secara Manual)</h3>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="text" id="other-school-input" placeholder="Taip nama sekolah / institusi lain di sini..." class="flex-1 px-3 py-2 rounded-lg border border-amber-300 text-sm bg-white focus:ring-2 focus:ring-amber-500" />
+                <button type="button" onclick="addOtherSchool()" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white font-semibold rounded-lg text-sm transition">+ Tambah</button>
+              </div>
+              <div id="selected-chips" class="flex flex-wrap gap-1.5 mt-3"></div>
+            </div>
+
+            <!-- Butang Tindakan Utama -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200">
+              <button type="button" onclick="exportBackupJSON()" class="text-xs text-slate-600 hover:text-blue-800 underline font-medium">Muat Turun Sandaran Data (.json)</button>
+              <button type="button" onclick="generateAndPreview()" class="bg-blue-900 hover:bg-blue-800 text-white px-6 py-3 rounded-xl font-bold text-sm shadow-lg transition flex items-center gap-2">
+                📄 Jana & Pratonton Borang (A4)
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- ================= BAR KAWALAN PRATONTON (TIDAK DICETAK) ================= -->
+  <div id="preview-toolbar" class="hidden no-print sticky top-0 z-50 bg-slate-900 text-white px-6 py-3 shadow-xl flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <button onclick="backToDashboard()" class="bg-slate-700 hover:bg-slate-600 px-3.5 py-1.5 rounded-lg text-sm font-medium">← Kembali ke Dashboard</button>
+      <span id="preview-info" class="text-sm text-amber-300 font-medium"></span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button onclick="sendToWhatsApp()" class="bg-green-600 hover:bg-green-500 px-3.5 py-1.5 rounded-lg text-sm font-medium">📲 Kongsi WhatsApp</button>
+      <button onclick="window.print()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 px-5 py-1.5 rounded-lg text-sm font-bold shadow">🖨️ Cetak / Simpan PDF</button>
+    </div>
+  </div>
+
+  <!-- ================= KAWASAN BORANG A4 RASMI (DICETAK) ================= -->
+  <div id="print-area" class="hidden py-6 bg-slate-300 min-h-screen"></div>
+
+  <script>
+    // Senarai 57 Sekolah Daerah Bentong dari fail Excel
+    const SCHOOLS = [
+      { code: "CBA0001", name: "SK FELDA LURAH BILUT", cat: "SK" },
+      { code: "CBA0002", name: "SK LEBU", cat: "SK" },
+      { code: "CBA0003", name: "SK SRI LAYANG", cat: "SK" },
+      { code: "CBA0004", name: "SK TUANKU FATIMAH", cat: "SK" },
+      { code: "CBA0005", name: "SK FELDA KG. SERTIK", cat: "SK" },
+      { code: "CBA0006", name: "SK SUNGAI DUA", cat: "SK" },
+      { code: "CBA0007", name: "SK KARAK", cat: "SK" },
+      { code: "CBA0008", name: "SK JAMBU RIAS", cat: "SK" },
+      { code: "CBA0009", name: "SK PELANGAI", cat: "SK" },
+      { code: "CBA0010", name: "SK SIMPANG PELANGAI", cat: "SK" },
+      { code: "CBA0011", name: "SK KG SHAFIE", cat: "SK" },
+      { code: "CBA0013", name: "SK JANDA BAIK", cat: "SK" },
+      { code: "CBA0015", name: "SK (FELDA) MEMPAGA 1", cat: "SK" },
+      { code: "CBA0016", name: "SK (FELDA) KEMASUL", cat: "SK" },
+      { code: "CBA0017", name: "SK (FELDA) MEMPAGA 2", cat: "SK" },
+      { code: "CBA0018", name: "SK LENTANG", cat: "SK" },
+      { code: "CBA0019", name: "SK BUKIT PIATU", cat: "SK" },
+      { code: "CBA0020", name: "SK (FELDA) CHEMOMOI", cat: "SK" },
+      { code: "CBA0021", name: "SK (FELDA) SG KEMAHAL", cat: "SK" },
+      { code: "CBB0015", name: "SK SULAIMAN", cat: "SK" },
+      { code: "CBB0054", name: "SK SG MARONG", cat: "SK" },
+      { code: "CEA0056", name: "SEKOLAH INDERA SHAHBANDAR PAHANG (SISP)", cat: "SK" },
+      { code: "CBC0025", name: "SJK(C) KHAI MUN CHAMANG", cat: "SJKC" },
+      { code: "CBC0027", name: "SJK(C) KETARI", cat: "SJKC" },
+      { code: "CBC0028", name: "SJK(C) PERTING", cat: "SJKC" },
+      { code: "CBC0029", name: "SJK(C) SUNGAI DUA", cat: "SJKC" },
+      { code: "CBC0030", name: "SJK(C) KARAK", cat: "SJKC" },
+      { code: "CBC0033", name: "SJK(C) TELEMONG", cat: "SJKC" },
+      { code: "CBC0034", name: "SJK(C) MANCHIS", cat: "SJKC" },
+      { code: "CBC0035", name: "SJK(C) BUKIT TINGGI", cat: "SJKC" },
+      { code: "CBC0036", name: "SJK(C) LURAH BILUT", cat: "SJKC" },
+      { code: "CBC0023", name: "SJK(C) KHAI MUN PAGI", cat: "SJKC" },
+      { code: "CBC0024", name: "SJK(C) KHAI MUN REPAS", cat: "SJKC" },
+      { code: "CBK0026", name: "SJK(C) SG PENJURING", cat: "SJKC" },
+      { code: "CBD0038", name: "SJK(T) BENTONG", cat: "SJKT" },
+      { code: "CBD0039", name: "SJK(T) SRI TELEMONG", cat: "SJKT" },
+      { code: "CBD0040", name: "SJK(T) LADANG RENJOK", cat: "SJKT" },
+      { code: "CBD0041", name: "SJK(T) KARAK", cat: "SJKT" },
+      { code: "CBD0042", name: "SJK(T) LURAH BILUT", cat: "SJKT" },
+      { code: "CEB0017", name: "SMK TELEMONG", cat: "SMK" },
+      { code: "CEB0019", name: "SMK KETARI", cat: "SMK" },
+      { code: "CEB0020", name: "SMK KATHOLIK", cat: "SMK" },
+      { code: "CEB0021", name: "SMK KHAI MUN", cat: "SMK" },
+      { code: "CEE0016", name: "SMK KARAK", cat: "SMK" },
+      { code: "CEE0018", name: "SMK SULAIMAN", cat: "SMK" },
+      { code: "CHA0002", name: "KOLEJ VOKASIONAL TENGKU AMPUAN AFZAN", cat: "SMK" },
+      { code: "CRA0001", name: "SM AGAMA PERSEKUTUAN BENTONG", cat: "SMK" },
+      { code: "CEA0014", name: "SMK BENTONG", cat: "SMK" },
+      { code: "CEA0015", name: "SMK(LKTP)KG SERTIK", cat: "SMK" },
+      { code: "CEA0053", name: "SMK (FELDA) LURAH BILUT", cat: "SMK" },
+      { code: "CEA0055", name: "SMK SERI PELANGAI", cat: "SMK" },
+      { code: "CEA0056-SMK", name: "SMK SERI BENTONG", cat: "SMK" },
+      { code: "CEA0057", name: "SMK BUKIT TINGGI", cat: "SMK" },
+      { code: "CEA0058", name: "SMK KUALA REPAS", cat: "SMK" },
+      { code: "CEA0059", name: "SMK KARAK SETIA", cat: "SMK" },
+      { code: "CEA0060", name: "SMK (LKTP) CHEMOMOI", cat: "SMK" },
+      { code: "CEA0061", name: "SMK SRI LAYANG", cat: "SMK" }
+    ];
+
+    let selectedSchools = [];
+    let currentFilter = "ALL";
+    let hasSignature = false;
+
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("inp-tarikh").valueAsDate = new Date();
+      loadDraftFromBrowser();
+      toggleBahagianB();
+      renderSchoolList();
+      initSignaturePad();
+    });
+
+    // Papar / sorok Bahagian B berdasarkan pilihan Ibu bapa / Penjaga
+    function toggleBahagianB() {
+      const kategori = document.querySelector('input[name="kategori"]:checked')?.value;
+      const card = document.getElementById("bahagian-b-card");
+      if (kategori === "ibubapa") {
+        card.classList.remove("hidden");
+      } else {
+        card.classList.add("hidden");
+      }
+    }
+
+    function setFilter(cat) {
+      currentFilter = cat;
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        if (btn.dataset.filter === cat) {
+          btn.className = "filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-indigo-900 text-white";
+        } else {
+          btn.className = "filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200";
+        }
+      });
+      renderSchoolList();
+    }
+
+    function renderSchoolList() {
+      const q = document.getElementById("search-school").value.toLowerCase();
+      const container = document.getElementById("school-list");
+      const filtered = SCHOOLS.filter(s => {
+        const matchCat = currentFilter === "ALL" || s.cat === currentFilter;
+        const matchQ = s.name.toLowerCase().includes(q) || s.code.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      container.innerHTML = filtered.map(s => {
+        const checked = selectedSchools.includes(s.name) ? "checked" : "";
+        return `
+          <label class="flex items-start gap-2 p-2.5 bg-white border ${checked ? 'border-indigo-500 ring-1 ring-indigo-500 bg-indigo-50/40' : 'border-slate-200'} rounded-lg cursor-pointer hover:border-indigo-400 transition">
+            <input type="checkbox" ${checked} onchange="toggleSchool('${s.name.replace(/'/g, "\\'")}')" class="mt-0.5 rounded text-indigo-600 focus:ring-indigo-500" />
+            <div class="text-xs leading-snug">
+              <div class="font-bold text-slate-800">${s.name}</div>
+              <div class="text-[10px] text-slate-500 font-mono">${s.code.replace('-SMK', '')}</div>
+            </div>
+          </label>
+        `;
+      }).join("");
+      updateSelectedUI();
+    }
+
+    function toggleSchool(name) {
+      if (selectedSchools.includes(name)) {
+        selectedSchools = selectedSchools.filter(n => n !== name);
+      } else {
+        selectedSchools.push(name);
+      }
+      renderSchoolList();
+    }
+
+    function addOtherSchool() {
+      const inp = document.getElementById("other-school-input");
+      const val = inp.value.trim().toUpperCase();
+      if (!val) return;
+      if (!selectedSchools.includes(val)) {
+        selectedSchools.push(val);
+      }
+      inp.value = "";
+      renderSchoolList();
+    }
+
+    function selectAllVisible() {
+      const q = document.getElementById("search-school").value.toLowerCase();
+      SCHOOLS.forEach(s => {
+        const matchCat = currentFilter === "ALL" || s.cat === currentFilter;
+        const matchQ = s.name.toLowerCase().includes(q) || s.code.toLowerCase().includes(q);
+        if (matchCat && matchQ && !selectedSchools.includes(s.name)) {
+          selectedSchools.push(s.name);
+        }
+      });
+      renderSchoolList();
+    }
+
+    function clearAllSchools() {
+      selectedSchools = [];
+      renderSchoolList();
+    }
+
+    function updateSelectedUI() {
+      document.getElementById("selected-count-badge").textContent = `${selectedSchools.length} Sekolah Dipilih`;
+      const chips = document.getElementById("selected-chips");
+      chips.innerHTML = selectedSchools.map(name => `
+        <span class="inline-flex items-center gap-1 bg-indigo-100 text-indigo-900 text-xs font-medium px-2.5 py-1 rounded-full border border-indigo-200">
+          ${name}
+          <button type="button" onclick="toggleSchool('${name.replace(/'/g, "\\'")}')" class="text-indigo-500 hover:text-red-600 font-bold ml-1">&times;</button>
+        </span>
+      `).join("");
+    }
+
+    // Tandatangan Kanvas
+    function initSignaturePad() {
+      const canvas = document.getElementById("sig-canvas");
+      const ctx = canvas.getContext("2d");
+      let drawing = false;
+      ctx.lineWidth = 2.2;
+      ctx.lineCap = "round";
+      ctx.strokeStyle = "#0f172a";
+
+      const getPos = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (clientX - rect.left) * (canvas.width / rect.width),
+          y: (clientY - rect.top) * (canvas.height / rect.height)
+        };
+      };
+
+      const start = (e) => { drawing = true; hasSignature = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); e.preventDefault(); };
+      const move = (e) => { if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); };
+      const end = () => { drawing = false; };
+
+      canvas.addEventListener("mousedown", start);
+      canvas.addEventListener("mousemove", move);
+      window.addEventListener("mouseup", end);
+      canvas.addEventListener("touchstart", start);
+      canvas.addEventListener("touchmove", move);
+      canvas.addEventListener("touchend", end);
+    }
+
+    function clearSignature() {
+      const canvas = document.getElementById("sig-canvas");
+      canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
+      hasSignature = false;
+    }
+
+    function saveDraftToBrowser() {
+      const data = {
+        nama: document.getElementById("inp-nama").value,
+        ic: document.getElementById("inp-ic").value,
+        tel: document.getElementById("inp-tel").value,
+        emel: document.getElementById("inp-emel").value
+      };
+      localStorage.setItem("ppd_bentong_profil", JSON.stringify(data));
+      alert("Profil pegawai berjaya disimpan di pelayar ini!");
+    }
+
+    function loadDraftFromBrowser() {
+      const raw = localStorage.getItem("ppd_bentong_profil");
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      document.getElementById("inp-nama").value = data.nama || "";
+      document.getElementById("inp-ic").value = data.ic || "";
+      document.getElementById("inp-tel").value = data.tel || "";
+      document.getElementById("inp-emel").value = data.emel || "";
+    }
+
+    function exportBackupJSON() {
+      const data = {
+        pegawai: document.getElementById("inp-nama").value,
+        ic: document.getElementById("inp-ic").value,
+        telefon: document.getElementById("inp-tel").value,
+        emel: document.getElementById("inp-emel").value,
+        tarikh: document.getElementById("inp-tarikh").value,
+        sekolah: selectedSchools
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `AkuJanji_PPDBentong_${data.tarikh || 'rekod'}.json`;
+      a.click();
+    }
+
+    function sendToWhatsApp() {
+      const nama = document.getElementById("inp-nama").value.trim() || "(Nama Pegawai)";
+      const tarikh = document.getElementById("inp-tarikh").value || "-";
+      const list = selectedSchools.length ? selectedSchools.map((s, i) => `${i + 1}. ${s}`).join("\n") : "- Tiada sekolah dipilih";
+      const msg = `*SURAT AKU JANJI KEPATUHAN POLISI PERLINDUNGAN MURID*\n*PPD Bentong*\n\nPegawai: ${nama}\nTarikh: ${tarikh}\n\nSenarai Sekolah:\n${list}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function formatDateMY(dateStr) {
+      if (!dateStr) return "";
+      const [y, m, d] = dateStr.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    // Jana & Pratonton Borang Rasmi A4 BERPETAK Sebiji Seperti Lampiran SPI KPM Bil. 4 Tahun 2026
+    function generateAndPreview() {
+      if (selectedSchools.length === 0) {
+        alert("Sila pilih sekurang-kurangnya SATU (1) sekolah dahulu.");
+        return;
+      }
+
+      const nama = document.getElementById("inp-nama").value.trim().toUpperCase();
+      const ic = document.getElementById("inp-ic").value.trim();
+      const tel = document.getElementById("inp-tel").value.trim();
+      const emel = document.getElementById("inp-emel").value.trim();
+      const tarikh = formatDateMY(document.getElementById("inp-tarikh").value);
+      const kategori = document.querySelector('input[name="kategori"]:checked').value;
+      const subBerk = document.querySelector('input[name="sub-berkepentingan"]:checked')?.value || "PPD";
+      const luarText = document.getElementById("inp-luar").value.trim();
+      const sigImg = hasSignature ? document.getElementById("sig-canvas").toDataURL("image/png") : "";
+
+      // Ambil data anak jika kategori = ibubapa
+      const bilAnak = kategori === "ibubapa" ? (document.getElementById("inp-bil-anak").value.trim() || "") : "";
+      const anakRows = [1, 2, 3, 4, 5].map(i => {
+        const n = kategori === "ibubapa" ? document.getElementById(`anak-nama-${i}`).value.trim().toUpperCase() : "";
+        const t = kategori === "ibubapa" ? document.getElementById(`anak-tahun-${i}`).value.trim().toUpperCase() : "";
+        return `<tr>
+          <td style="text-align:center; padding:3px;">${i}.</td>
+          <td style="padding:3px 6px;">${n || "&nbsp;"}</td>
+          <td style="padding:3px 6px; text-align:center;">${t || "&nbsp;"}</td>
+        </tr>`;
+      }).join("");
+
+      const printArea = document.getElementById("print-area");
+      printArea.innerHTML = "";
+
+      selectedSchools.forEach(schoolName => {
+        const subText = kategori === "berkepentingan"
+          ? `(${subBerk === 'KPM' ? '<span style="border:1px solid #000;border-radius:50%;padding:0 3px;">KPM</span>' : 'KPM'}/ ${subBerk === 'JPN' ? '<span style="border:1px solid #000;border-radius:50%;padding:0 3px;">JPN</span>' : 'JPN'}/ ${subBerk === 'PPD' ? '<span style="border:1px solid #000;border-radius:50%;padding:0 3px;">PPD</span>' : 'PPD'})`
+          : `(KPM/ JPN/ PPD)`;
+
+        // ================= MUKA SURAT 1 (Lampiran m/s 22) =================
+        const page1 = document.createElement("div");
+        page1.className = "a4-page";
+        page1.innerHTML = `
+          <div style="text-align:right; font-weight:bold; font-size:10.5pt; margin-bottom:4px;">LAMPIRAN</div>
+          <table class="spi-box">
+            <!-- Header Logo & Tajuk -->
+            <tr>
+              <td colspan="2" style="text-align:center; padding:12px 10px;">
+                <img src="logo-kpm.png" alt="Logo Kementerian Pendidikan" style="height:95px; margin:0 auto 10px auto; display:block; object-fit:contain;" />
+                <div style="font-weight:bold; font-size:11pt; line-height:1.35;">
+                  SURAT AKU JANJI<br/>
+                  KEPATUHAN POLISI PERLINDUNGAN MURID SEKOLAH<br/>
+                  BAWAH KEMENTERIAN PENDIDIKAN
+                </div>
+              </td>
+            </tr>
+
+            <!-- Bahagian A -->
+            <tr>
+              <td colspan="2" class="spi-section-header">Bahagian A: Maklumat Diri</td>
+            </tr>
+            <tr>
+              <td colspan="2" style="padding:10px 10px; line-height:1.95;">
+                <div><strong>Sekolah :</strong> <span class="solid-line" style="width:84%;">${schoolName}</span></div>
+                <div>Nama Penuh: <span class="solid-line" style="width:79%;">${nama}</span></div>
+                <div>No. Kad Pengenalan / Pasport: <span class="solid-line" style="width:31%;">${ic}</span> &nbsp; No. Telefon / TB: <span class="solid-line" style="width:20%;">${tel}</span></div>
+                <div>E-mel: <span class="solid-line" style="width:87%;">${emel}</span></div>
+
+                <div style="margin-top:6px; margin-bottom:4px;">Tandakan (/) pada kategori di bawah:</div>
+                <table style="width:100%; border-collapse:collapse; border:none;">
+                  <tr>
+                    <td style="width:55%; border:none; padding:2px 6px 6px 0; vertical-align:top; line-height:1.45;">
+                      <span class="checkbox-box">${kategori === 'pentadbir' ? '/' : ''}</span>
+                      Pentadbir Sekolah (PGB/ Pengarah KV/ Timbalan Pengarah Akademik KV/ Ketua Jaminan Kualiti KV / PK/ Guru/ Pensyarah)<br/>
+                      <span style="font-size:8pt; margin-left:20px;">(Sila bulatkan kategori anda)</span>
+                    </td>
+                    <td style="width:45%; border:none; padding:2px 0 6px 8px; vertical-align:top; line-height:1.45;">
+                      <span class="checkbox-box">${kategori === 'warga' ? '/' : ''}</span>
+                      Warga Sekolah
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="border:none; padding:2px 6px 6px 0; vertical-align:top; line-height:1.45;">
+                      <span class="checkbox-box">${kategori === 'berkepentingan' ? '/' : ''}</span>
+                      Pihak Berkepentingan ${subText}<br/>
+                      <span style="font-size:8pt; margin-left:20px;">(Sila bulatkan kategori anda)</span>
+                    </td>
+                    <td style="border:none; padding:2px 0 6px 8px; vertical-align:top; line-height:1.45;">
+                      <span class="checkbox-box">${kategori === 'ibubapa' ? '/' : ''}</span>
+                      Ibu bapa/Penjaga
+                    </td>
+                  </tr>
+                  <tr>
+                    <td colspan="2" style="border:none; padding:2px 0 2px 0; vertical-align:top;">
+                      <span class="checkbox-box">${kategori === 'luar' ? '/' : ''}</span>
+                      Pihak Luar (sila nyatakan):<br/>
+                      <span class="dotted-line" style="width:94%; margin-left:20px;">${kategori === 'luar' ? luarText : ''}</span>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <!-- Bahagian B -->
+            <tr>
+              <td colspan="2" class="spi-section-header">Bahagian B: Untuk diisi oleh ibu bapa/penjaga sahaja</td>
+            </tr>
+            <tr>
+              <td colspan="2" style="padding:8px 10px;">
+                <div style="margin-bottom:8px;">Bilangan anak yang bersekolah di sekolah ini: <span class="dotted-line" style="width:90px; text-align:center;">${bilAnak}</span> orang</div>
+                <table style="width:100%; border-collapse:collapse; border:1px solid #000;">
+                  <thead>
+                    <tr>
+                      <th style="width:8%; text-align:center; border:1px solid #000; padding:3px;">Bil.</th>
+                      <th style="width:65%; text-align:center; border:1px solid #000; padding:3px;">Nama Anak</th>
+                      <th style="width:27%; text-align:center; border:1px solid #000; padding:3px;">Tahun/Tingkatan</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${anakRows}
+                  </tbody>
+                </table>
+              </td>
+            </tr>
+
+            <!-- Bahagian C (Mula di m/s 22) -->
+            <tr>
+              <td colspan="2" class="spi-section-header">Bahagian C: Aku Janji</td>
+            </tr>
+            <tr>
+              <td colspan="2" style="padding:8px 10px 10px 10px;">
+                <div style="margin-bottom:6px;">Saya mengaku janji bahawa saya akan:</div>
+                <ol style="margin:0; padding-left:22px; text-align:justify; line-height:1.45;">
+                  <li style="margin-bottom:5px;">melindungi semua murid dan memastikan murid selamat daripada sebarang penderaan, pengabaian, eksploitasi dan salah laku;</li>
+                  <li style="margin-bottom:2px;">memastikan tidak melakukan sebarang tindakan yang boleh membahayakan murid sama ada melalui perbuatan fizikal, emosi, lisan, seksual atau dalam talian;</li>
+                </ol>
+              </td>
+            </tr>
+          </table>
+          <div class="page-number">22</div>
+        `;
+
+        // ================= MUKA SURAT 2 (Lampiran m/s 23) =================
+        const page2 = document.createElement("div");
+        page2.className = "a4-page";
+        page2.innerHTML = `
+          <table class="spi-box">
+            <!-- Sambungan Bahagian C -->
+            <tr>
+              <td colspan="2" style="padding:12px 10px;">
+                <ol start="3" style="margin:0; padding-left:22px; text-align:justify; line-height:1.48;">
+                  <li style="margin-bottom:7px;">bertindak segera jika saya melihat bahaya, menerima maklumat atau mendengar aduan tentang keselamatan murid dan tidak mendiamkan diri;</li>
+                  <li style="margin-bottom:7px;">menggunakan saluran pelaporan rasmi untuk membuat laporan dan akan merahsiakan maklumat kes tersebut;</li>
+                  <li style="margin-bottom:7px;">berinteraksi dengan murid dan warga sekolah secara baik, tanpa kekerasan, ugutan atau bahasa yang merendahkan orang lain;</li>
+                  <li style="margin-bottom:7px;">menghormati batas profesional dengan tidak melakukan sebarang sentuhan yang tidak perlu, tidak menjalin hubungan peribadi yang istimewa, tidak memberikan hadiah yang mencurigakan dan tidak berkomunikasi secara rahsia dengan murid;</li>
+                  <li style="margin-bottom:7px;">menjaga kerahsiaan dan melindungi data peribadi murid dengan tidak menyebarkan gambar, video, suara atau maklumat peribadi murid kepada orang lain tanpa kebenaran rasmi;</li>
+                  <li style="margin-bottom:7px;">tidak akan menyalahgunakan kuasa atau kedudukan saya untuk mengambil kesempatan ke atas murid demi kepentingan diri sendiri;</li>
+                  <li style="margin-bottom:7px;">berlaku jujur dan bertanggungjawab, bekerja dengan ikhlas dan sentiasa mengutamakan kebajikan murid dalam setiap tindakan saya;</li>
+                  <li style="margin-bottom:7px;">mematuhi semua peraturan dan undang-undang berkaitan perlindungan murid yang berkuat kuasa; dan</li>
+                  <li style="margin-bottom:2px;">bersedia mengikuti latihan atau kursus untuk menambah ilmu tentang cara melindungi murid dengan lebih baik.</li>
+                </ol>
+              </td>
+            </tr>
+
+            <!-- Bahagian D -->
+            <tr>
+              <td colspan="2" class="spi-section-header">Bahagian D: Pengesahan dan Tandatangan</td>
+            </tr>
+            <tr>
+              <td colspan="2" style="padding:12px 10px 18px 10px;">
+                <p style="text-align:justify; margin-bottom:22px;">
+                  Saya mengesahkan bahawa saya telah membaca, memahami dan bersetuju untuk mematuhi semua terma dalam Surat Aku Janji ini. Saya menyedari bahawa memalsukan maklumat serta mengingkari mana-mana terma dalam Surat Aku Janji ini, tindakan boleh dikenakan terhadap saya mengikut undang-undang yang sedang berkuat kuasa.
+                </p>
+                <div style="line-height:2.2;">
+                  <div style="display:flex; align-items:flex-end;">
+                    <span style="width:98px;">Tandatangan:</span>
+                    <span class="solid-line" style="width:270px; height:44px; display:inline-flex; align-items:flex-end; justify-content:center;">
+                      ${sigImg ? `<img src="${sigImg}" style="max-height:42px; max-width:250px;" />` : ''}
+                    </span>
+                  </div>
+                  <div>Nama: <span class="solid-line" style="width:320px;">${nama}</span></div>
+                  <div>Tarikh: <span class="solid-line" style="width:210px;">${tarikh}</span></div>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Bahagian E (2 Lajur Berpetak) -->
+            <tr>
+              <td colspan="2" class="spi-section-header">Bahagian E: Pengesahan oleh Pihak Sekolah</td>
+            </tr>
+            <tr>
+              <td style="width:50%; padding:10px 10px; line-height:2.2; height:155px; vertical-align:top;">
+                <div style="font-weight:bold; margin-bottom:26px;">Disemak dan disahkan oleh:</div>
+                <div>Tandatangan Rasmi: <span class="solid-line" style="width:155px;"></span></div>
+                <div>Nama Pegawai: <span class="solid-line" style="width:185px;"></span></div>
+                <div>Jawatan: <span class="solid-line" style="width:225px;"></span></div>
+              </td>
+              <td style="width:50%; padding:10px 10px; line-height:2.2; height:155px; vertical-align:top;">
+                <div style="margin-bottom:58px;">Cap Rasmi:</div>
+                <div>Tarikh Semakan: <span class="solid-line" style="width:170px;"></span></div>
+              </td>
+            </tr>
+          </table>
+          <div class="page-number">23</div>
+        `;
+
+        printArea.appendChild(page1);
+        printArea.appendChild(page2);
+      });
+
+      document.getElementById("dashboard-ui").classList.add("hidden");
+      document.getElementById("preview-toolbar").classList.remove("hidden");
+      document.getElementById("print-area").classList.remove("hidden");
+      document.getElementById("preview-info").textContent = `${selectedSchools.length} Sekolah (${selectedSchools.length * 2} muka surat A4)`;
+      window.scrollTo(0, 0);
+    }
+
+    function backToDashboard() {
+      document.getElementById("dashboard-ui").classList.remove("hidden");
+      document.getElementById("preview-toolbar").classList.add("hidden");
+      document.getElementById("print-area").classList.add("hidden");
+    }
+  </script>
+</body>
+</html>
